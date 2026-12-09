@@ -768,7 +768,7 @@ function matchCard(m,{label,ptag}={}){
   const win=m.win&&m.win!=="?"?m.win:null;
   return `<article class="match">
     <div class="side home"><div class="who">${teamBtn(m.home)}</div><div class="ev">${evList(m,m.home)}</div></div>
-    <div class="score num ${p?"":"pending"} ${!p&&m.time&&!(m.phase==="regular"&&m.round<lastRound(T()))?"sched":""}">${p?`${m.hg}<span style="opacity:.4"> – </span>${m.ag}`:(m.phase==="regular"&&m.round<lastRound(T())?"Postergado":m.time?esc(m.time):"Por jugar")}${m.time||m.cancha?`<small class="when">${p&&m.time?esc(m.time)+" · ":""}${esc(m.cancha||"")}</small>`:""}${label?`<small>${esc(label)}</small>`:""}</div>
+    <div class="score num ${p?"":"pending"} ${!p&&m.time&&!(m.phase==="regular"&&m.round<lastRound(T()))?"sched":""}">${p?`${m.hg}<span style="opacity:.4"> – </span>${m.ag}`:(m.phase==="regular"&&m.round<lastRound(T())?"Postergado":m.time?esc(m.time):"Horario a definir")}${m.time||m.cancha?`<small class="when">${p&&m.time?esc(m.time)+" · ":""}${esc(m.cancha||"")}</small>`:""}${label?`<small>${esc(label)}</small>`:""}</div>
     <div class="side away"><div class="who">${teamBtn(m.away)}</div><div class="ev">${evList(m,m.away)}</div></div>
     ${m.pen||(win&&p&&m.hg===m.ag)?`<div class="mfoot"><span class="pen">${m.pen?`Penales: ${esc(m.pen)}`:`Pasa ${esc(win)}`}</span></div>`:""}
     ${ptag&&m.phase==="playoff"?`<div class="mfoot"><span class="tag ${m.comp==="Zona Campeonato"?"zc":"cr"}">${esc(m.comp)} · ${esc(m.stage.replace(" de final",""))}${m.leg===1?" · ida":m.leg===2?" · vuelta":""}</span></div>`:""}
