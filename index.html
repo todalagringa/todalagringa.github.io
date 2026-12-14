@@ -1066,8 +1066,9 @@ function projBox(n){
   const score=(side)=>{if(!n.ser)return "";const x=n.ser;const tm=side.team;return played(x.legs[0])?(tm===x.a?x.ga:x.gb):""};
   const row=(sd)=>`<div class="brow prow ${n.winner&&n.winner===sd.team?"w":""}"><span class="seed">${sd.seed?esc(sd.label):""}</span>
     ${sd.team?`${crest(sd.team)}<span class="bn">${esc(sd.team)}</span>`:`<span></span><span class="bn ph">${esc(sd.seed?"A definir":sd.label)}</span>`}<b class="num">${score(sd)}</b></div>`;
-  return `<div class="bbox ${n.prov?"prov":""}">${row(n.A)}${row(n.B)}${n.winner&&n.ser&&n.ser.ga===n.ser.gb?`<i class="bpen">pen.</i>`:""}</div>`;
+  return `<div class="bbox ${n.prov?"prov":""}">${row(n.A)}${row(n.B)}${n.winner&&n.ser&&n.ser.ga===n.ser.gb?`<i class="bpen">${penTag(n.ser)}</i>`:""}</div>`;
 }
+function penTag(x){return (x.legs||[]).some(l=>l&&l.obs&&!l.pen)?"regl.":"pen."}
 function vProjected(t){
   const {res,groupsDone,note,last,total}=resolveFormat(t);
   const stOrder=["Octavos de final","Cuartos de final","Semifinal","Final"];
@@ -1099,7 +1100,7 @@ function bracket(ms){
   const third=series(ms.filter(m=>m.stage==="Tercer puesto"))[0];
   const box=x=>{if(!x)return `<div class="bbox empty" aria-hidden="true"></div>`;
     const row=team=>`<div class="brow ${x.winner===team?"w":""}">${crest(team)}<span class="bn">${esc(team)}</span><b class="num">${played(x.legs[0])?(team===x.a?x.ga:x.gb):"–"}</b></div>`;
-    return `<div class="bbox">${row(x.a)}${row(x.b)}${x.winner&&x.ga===x.gb?`<i class="bpen">pen.</i>`:""}</div>`};
+    return `<div class="bbox">${row(x.a)}${row(x.b)}${x.winner&&x.ga===x.gb?`<i class="bpen">${penTag(x)}</i>`:""}</div>`};
   return `<div class="sheet bwrap"><div class="bracket">${order.map((s,i)=>`<div class="bcol ${i===depth-1?"last":""}"><div class="bh">${esc(s.replace(" de final",""))}${grid[i].length&&SS[s][0]?.legs.length>1?" <small>ida y vuelta</small>":""}</div>
     <div class="bslots">${grid[i].map(box).join("")}</div></div>`).join("")}
     ${third?`<div class="bcol last"><div class="bh">3er puesto</div><div class="bslots">${box(third)}</div></div>`:""}</div></div>`;
